@@ -41,7 +41,13 @@ function Mouth({ mood }: { mood: JudgeMood }) {
     case "impressed":
       return <path d="M84 138 Q104 150 120 134" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />;
     default:
-      return <path d="M86 142 Q100 148 114 142" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />;
+      // Cheeky lopsided grin with one big tooth
+      return (
+        <g>
+          <path d="M82 140 Q102 156 122 138" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+          <rect x="97" y="146" width="9" height="9" rx="2" fill="#fff" stroke={INK} strokeWidth="2.5" />
+        </g>
+      );
   }
 }
 
@@ -65,11 +71,11 @@ export function Judge({ mood = "neutral", size = 260, slam = 0 }: JudgeProps) {
 
   return (
     <div
-      style={{ width: size, height: size * 1.1, animation: "judge-breathe 3s ease-in-out infinite" }}
+      style={{ width: size, height: size * 1.25, animation: "judge-breathe 3s ease-in-out infinite" }}
       role="img"
       aria-label={`The Judge looking ${mood}`}
     >
-      <svg viewBox="0 0 200 220" width="100%" height="100%" overflow="visible">
+      <svg viewBox="0 -30 200 250" width="100%" height="100%" overflow="visible">
         {/* Robe */}
         <path d="M25 220 Q30 170 70 160 L130 160 Q170 170 175 220 Z" fill="#2b2140" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
         {/* Jabot collar */}
@@ -90,8 +96,13 @@ export function Judge({ mood = "neutral", size = 260, slam = 0 }: JudgeProps) {
         <ellipse cx="100" cy="102" rx="58" ry="62" fill="#ffd9b0" stroke={INK} strokeWidth="5" />
         <ellipse cx="62" cy="128" rx="14" ry="12" fill="#ffd9b0" stroke={INK} strokeWidth="4" />
         <ellipse cx="138" cy="128" rx="14" ry="12" fill="#ffd9b0" stroke={INK} strokeWidth="4" />
-        <ellipse cx="62" cy="128" rx="9" ry="7" fill="#ff9d8a" opacity="0.55" />
-        <ellipse cx="138" cy="128" rx="9" ry="7" fill="#ff9d8a" opacity="0.55" />
+        {/* Red-faced: big rosy cheeks that flush redder when he's cross */}
+        <circle cx="66" cy="116" r="15" fill="#f0392b" opacity={mood === "furious" ? 0.95 : 0.7} />
+        <circle cx="134" cy="116" r="15" fill="#f0392b" opacity={mood === "furious" ? 0.95 : 0.7} />
+        <circle cx="62" cy="111" r="4" fill="#fff" opacity="0.55" />
+        <circle cx="130" cy="111" r="4" fill="#fff" opacity="0.55" />
+        {/* Red nose-bridge flush */}
+        <ellipse cx="100" cy="106" rx="30" ry="9" fill="#f0392b" opacity={mood === "furious" ? 0.55 : 0.22} />
 
         {/* Wig top */}
         <g fill="#f4efe6" stroke={INK} strokeWidth="5">
@@ -100,6 +111,10 @@ export function Judge({ mood = "neutral", size = 260, slam = 0 }: JudgeProps) {
           <circle cx="128" cy="30" r="24" />
           <circle cx="60" cy="52" r="20" />
           <circle cx="140" cy="52" r="20" />
+          {/* Extra-tall, extra-silly wig tiers */}
+          <circle cx="84" cy="8" r="20" />
+          <circle cx="116" cy="8" r="20" />
+          <circle cx="100" cy="-10" r="20" />
         </g>
         <path d="M58 62 Q100 38 142 62 Q124 56 100 54 Q76 56 58 62 Z" fill="#ffd9b0" />
 
@@ -147,8 +162,8 @@ export function Judge({ mood = "neutral", size = 260, slam = 0 }: JudgeProps) {
         <motion.g
           key={slam}
           style={{ transformOrigin: "160px 190px" }}
-          initial={{ rotate: slam > 0 ? -50 : 0 }}
-          animate={{ rotate: 0 }}
+          initial={{ rotate: slam > 0 ? -50 : 0, scale: 1.35, x: 26, y: 10 }}
+          animate={{ rotate: 0, scale: 1.35, x: 26, y: 10 }}
           transition={{ type: "spring", stiffness: 500, damping: 12 }}
         >
           <rect x="154" y="140" width="12" height="52" rx="5" fill="#8a5a2b" stroke={INK} strokeWidth="4" />
@@ -161,6 +176,14 @@ export function Judge({ mood = "neutral", size = 260, slam = 0 }: JudgeProps) {
           <g fill="#fff" stroke={INK} strokeWidth="3">
             <circle cx="172" cy="40" r="5" />
             <circle cx="184" cy="26" r="8" />
+          </g>
+        )}
+        {mood === "furious" && (
+          <g fill="#fff" stroke={INK} strokeWidth="3">
+            <circle cx="22" cy="30" r="8" />
+            <circle cx="10" cy="16" r="5" />
+            <circle cx="178" cy="30" r="8" />
+            <circle cx="190" cy="16" r="5" />
           </g>
         )}
         {mood === "shocked" && (

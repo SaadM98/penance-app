@@ -48,12 +48,8 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="mt-6 max-w-md text-lg md:max-w-lg">
-          Friends, couples and roommates: file the debt, pick the forfeit, and let an
-          unhinged AI Judge sentence, roast and settle it. Nobody is ever really in trouble.
-        </p>
 
-        <div className="mt-8 flex flex-wrap justify-center gap-4 md:justify-start">
+        <div className="mt-10 flex flex-wrap justify-center gap-4 md:justify-start">
           <Link href="/court/new" className="cartoon-btn">
             Open a Court
           </Link>
@@ -63,15 +59,20 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="relative">
+      <div className="relative flex flex-col items-center pt-12 pr-8">
         <motion.div
-          className="cartoon-card absolute -top-6 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap bg-white px-4 py-2 text-sm"
+          className="cartoon-card absolute right-0 top-2 z-10 whitespace-nowrap bg-white px-4 py-2 text-sm"
           animate={{ rotate: [-2, 2, -2] }}
           transition={{ repeat: Infinity, duration: 3 }}
         >
           &ldquo;Order! Order in the court!&rdquo;
         </motion.div>
-        <Judge mood={slam % 3 === 0 ? "smug" : "talking"} size={300} slam={slam} />
+        <div className="hidden md:block">
+          <Judge mood={slam % 3 === 0 ? "smug" : "talking"} size={400} slam={slam} />
+        </div>
+        <div className="md:hidden">
+          <Judge mood={slam % 3 === 0 ? "smug" : "talking"} size={290} slam={slam} />
+        </div>
       </div>
     </section>
   );
