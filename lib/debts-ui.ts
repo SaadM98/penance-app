@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/client";
 import type { JudgeMood } from "@/components/Judge";
+import { playDing } from "@/lib/sound";
 import type { Debt, DebtUnit, Forfeit } from "@/lib/types";
 
 export interface SentenceResult {
@@ -75,6 +76,7 @@ export function prefersReducedMotion(): boolean {
 
 /** Confetti burst; no-op when the user prefers reduced motion. */
 export async function fireConfetti(): Promise<void> {
+  playDing();
   if (prefersReducedMotion()) return;
   const { default: confetti } = await import("canvas-confetti");
   confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 }, colors: ["#ee4b2b", "#ffc928", "#19b5a5", "#fffaf0"] });

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bangers, Nunito } from "next/font/google";
+import { SoundToggle } from "@/components/SoundToggle";
 import "./globals.css";
 
 const bangers = Bangers({
@@ -23,7 +24,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${bangers.variable} ${nunito.variable} h-full`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <SoundToggle />
+      </body>
     </html>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import { motion } from "framer-motion";
+import { playGavel } from "@/lib/sound";
 
 export type JudgeMood =
   | "neutral"
@@ -17,6 +19,8 @@ interface JudgeProps {
   size?: number;
   /** Increment to trigger a gavel slam. */
   slam?: number;
+  /** Play the gavel sound on each slam (off for the decorative hero Judge). */
+  sfx?: boolean;
 }
 
 const INK = "#1b1209";
@@ -63,7 +67,10 @@ const BROWS: Record<JudgeMood, [number, number]> = {
   laughing: [-8, 8],
 };
 
-export function Judge({ mood = "neutral", size = 260, slam = 0 }: JudgeProps) {
+export function Judge({ mood = "neutral", size = 260, slam = 0, sfx = false }: JudgeProps) {
+  useEffect(() => {
+    if (sfx && slam > 0) playGavel();
+  }, [sfx, slam]);
   const [browL, browR] = BROWS[mood];
   const browLift = mood === "shocked" || mood === "impressed" ? -8 : 0;
   const squint = mood === "laughing" || mood === "smug";

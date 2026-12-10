@@ -22,7 +22,7 @@ export function JudgeSpeech({ message, mood = "neutral", thinking = false, slam 
   return (
     <div className="flex items-end gap-3">
       <div className="shrink-0">
-        <Judge mood={shownMood} size={size} slam={slam} />
+        <Judge mood={shownMood} size={size} slam={slam} sfx />
       </div>
       <AnimatePresence mode="wait">
         {text ? (
