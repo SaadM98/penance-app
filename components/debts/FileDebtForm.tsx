@@ -32,6 +32,9 @@ export function FileDebtForm({ courtId, members, me, onFiled, onCancel }: FileDe
     if (!(value > 0)) return setError("The amount has to be more than zero, counsel!");
     if (!creditorId) return setError("Pick who is owed. The court needs a second person!");
     if (debtorId === creditorId) return setError("Nobody can owe themselves. Nice try!");
+    if (me.role !== "owner" && debtorId !== me.id && creditorId !== me.id) {
+      return setError("You can only file cases you're part of. Ask the court owner 👑 to file one between other people!");
+    }
     setBusy(true);
     setError(null);
     try {

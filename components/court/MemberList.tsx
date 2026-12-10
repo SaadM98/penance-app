@@ -19,8 +19,10 @@ export function PlayersBar({ members, meId, code }: { members: Member[]; meId: s
               {m.emoji}
             </span>
             <span className="font-bold">
+              {m.role === "owner" ? "👑 " : ""}
               {m.nickname}
               {m.id === meId ? " (you)" : ""}
+              {m.role === "owner" ? <span className="sr-only"> (court owner)</span> : null}
             </span>
           </span>
         ))}
@@ -57,8 +59,10 @@ export function MemberList({ members, meId }: { members: Member[]; meId: string 
               {m.emoji}
             </span>
             <span>
+              {m.role === "owner" ? "👑 " : ""}
               {m.nickname}
               {m.id === meId ? " (you)" : ""}
+              {m.role === "owner" ? <span className="sr-only"> (court owner)</span> : null}
             </span>
           </li>
         ))}

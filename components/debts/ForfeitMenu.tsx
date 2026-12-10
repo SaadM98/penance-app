@@ -42,6 +42,8 @@ export function ForfeitMenu({ debt, debtor, creditor, me, courtId, onChanged }: 
 
   const isDebtor = me.id === debt.debtor_id;
   const isCreditor = me.id === debt.creditor_id;
+  // Mirrors migration 002: only the two parties (and the court owner) may add forfeits; bystanders just watch.
+  const canEdit = isDebtor || isCreditor || me.role === "owner";
   const open = debt.status === "open";
 
   const reload = useCallback(async () => {
@@ -156,7 +158,7 @@ export function ForfeitMenu({ debt, debtor, creditor, me, courtId, onChanged }: 
         <JudgeSpeech message={judgeMessage} mood={judgeMood} thinking={sentencing} slam={slam} size={120} />
       )}
 
-      {open && (
+      {open && canEdit && (
         <button type="button" className="cartoon-btn alt justify-self-start" onClick={sentenceMe} disabled={sentencing}>
           {sentencing ? "Deliberating..." : "Sentence me!"}
         </button>
@@ -238,7 +240,7 @@ export function ForfeitMenu({ debt, debtor, creditor, me, courtId, onChanged }: 
         </ul>
       )}
 
-      {open && (
+      {open && canEdit && (
         <form onSubmit={addHuman} className="grid gap-2 sm:grid-cols-[1fr_7rem_auto]" aria-label="Add a forfeit">
           <label className="sr-only" htmlFor={`ff-desc-${debt.id}`}>
             Forfeit description

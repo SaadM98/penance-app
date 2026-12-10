@@ -18,6 +18,8 @@ export interface Member {
   user_id: string;
   nickname: string;
   emoji: string;
+  /** 'owner' = court creator/moderator. Optional so older rows (before migration 002) still type-check. */
+  role?: "owner" | "player";
   created_at: string;
 }
 
