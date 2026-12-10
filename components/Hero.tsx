@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Judge } from "@/components/Judge";
+import { StatsCounter } from "@/components/StatsCounter";
 import { TAGLINES } from "@/lib/taglines";
 
 const CYCLE_MS = 2800;
@@ -26,6 +27,9 @@ export function Hero() {
       className="mx-auto flex w-full max-w-5xl flex-col items-center gap-8 px-5 pb-16 pt-10 md:flex-row md:gap-12 md:pt-20"
     >
       <div className="flex-1 text-center md:text-left">
+        <div>
+          <StatsCounter />
+        </div>
         <span className="cartoon-card inline-block -rotate-2 bg-mustard px-4 py-1 text-sm uppercase tracking-widest">
           Court is now in session
         </span>
