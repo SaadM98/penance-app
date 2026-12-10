@@ -187,7 +187,9 @@ export async function applyForfeitToDebt(forfeitId: string): Promise<Debt> {
   const text =
     status === "paid"
       ? `"${debt.title}" is settled in full via forfeit: ${forfeit.description}`
-      : `Forfeit worked off ${forfeit.value}${debt.unit === "$" ? "$" : " favour(s)"} of "${debt.title}" (${remaining} left)`;
+      : debt.unit === "$"
+        ? `Forfeit worked off $${forfeit.value} of "${debt.title}" ($${remaining} left)`
+        : `Forfeit worked off ${forfeit.value} favour(s) of "${debt.title}" (${remaining} left)`;
   await logEvent(debt.court_id, status === "paid" ? "debt_paid" : "forfeit_applied", text);
   return next;
 }

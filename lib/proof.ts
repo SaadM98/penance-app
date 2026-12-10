@@ -65,13 +65,15 @@ export async function applyJudgedAward(
       .eq("id", debt.id);
     if (debtError) fail("Updating the debt", debtError);
 
-    const unit = debt.unit === "$" ? "$" : " favour(s)";
+    const money = debt.unit === "$";
+    const off = money ? `$${award}` : `${award} favour(s)`;
+    const left = money ? `$${remaining}` : `${remaining}`;
     await logEvent(
       debt.court_id,
       remaining === 0 ? "debt_paid" : "forfeit_applied",
       remaining === 0
         ? `"${debt.title}" is settled in full: ${forfeit.description}`
-        : `Proof accepted: ${award}${unit} off "${debt.title}" (${remaining} left)`,
+        : `Proof accepted: ${off} off "${debt.title}" (${left} left)`,
     );
     return;
   }
