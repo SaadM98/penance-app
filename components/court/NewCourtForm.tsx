@@ -29,7 +29,8 @@ export function NewCourtForm() {
     setError(null);
     try {
       await ensureAnonSession();
-      const court = await createCourt(name.trim(), mode, nickname.trim(), emoji);
+      const fallbackName = mode === "couple" ? "Our Couch Court" : "The Friends Tribunal";
+      const court = await createCourt(name.trim() || fallbackName, mode, nickname.trim(), emoji);
       router.push(`/court/${court.code}`);
     } catch (err) {
       setError(`The bailiff dropped the paperwork! ${errorMessage(err)} Try again?`);
@@ -41,14 +42,13 @@ export function NewCourtForm() {
     <form onSubmit={onSubmit} className="cartoon-card flex flex-col gap-5 p-6">
       <div>
         <label htmlFor={nameId} className="mb-1 block text-sm uppercase tracking-widest">
-          Name your court
+          Court name <span className="normal-case tracking-normal">(optional)</span>
         </label>
         <input
           id={nameId}
           value={name}
           onChange={(e) => setName(e.target.value)}
           maxLength={40}
-          required
           placeholder="e.g. The Apartment 4B Tribunal"
           className={inputClass}
         />

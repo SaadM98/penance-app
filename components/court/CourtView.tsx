@@ -120,7 +120,6 @@ export function CourtView({ code }: { code: string }) {
             <MemberList members={members} meId={me.id} />
             <ShareCard code={court.code} />
           </div>
-          <DebtBoard court={court} members={members} me={me} />
         </>
       ) : (
         <>
@@ -132,7 +131,10 @@ export function CourtView({ code }: { code: string }) {
         </>
       )}
 
-      <EventFeed courtId={court.id} onEvent={refreshMembers} />
+      {/* Stays mounted while alone so a friend joining refreshes the member list live; just hidden until useful. */}
+      <div className={members.length < 2 ? "hidden" : ""}>
+        <EventFeed courtId={court.id} onEvent={refreshMembers} />
+      </div>
     </div>
   );
 }

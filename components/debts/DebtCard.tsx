@@ -85,7 +85,7 @@ export function DebtCard({ debt, members, me, courtId, onChanged }: DebtCardProp
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((v) => !v)}
         >
-          {menuOpen ? "Hide forfeits" : "Forfeits"}
+          {menuOpen ? "Hide" : "Work it off"}
         </button>
         {!paid && me.id === debt.debtor_id && (
           <button type="button" className="cartoon-btn alt !px-4 !py-1 !text-lg" onClick={() => setPleading(true)}>
@@ -99,26 +99,14 @@ export function DebtCard({ debt, members, me, courtId, onChanged }: DebtCardProp
       )}
 
       {pleading && debtor && creditor && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Plead your case for ${debt.title}`}
-          className="fixed inset-0 z-50 flex items-end justify-center bg-ink/60 p-3 sm:items-center"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setPleading(false);
-          }}
-        >
-          <div className="cartoon-card max-h-[90vh] w-full max-w-lg overflow-y-auto p-4" style={{ transform: "none" }}>
-            <PleaChat
-              debt={debt}
-              debtor={debtor}
-              creditor={creditor}
-              courtId={courtId}
-              onClose={() => setPleading(false)}
-              onChanged={onChanged}
-            />
-          </div>
-        </div>
+        <PleaChat
+          debt={debt}
+          debtor={debtor}
+          creditor={creditor}
+          courtId={courtId}
+          onClose={() => setPleading(false)}
+          onChanged={onChanged}
+        />
       )}
     </article>
   );

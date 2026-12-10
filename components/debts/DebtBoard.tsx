@@ -61,7 +61,7 @@ export function DebtBoard({ court, members, me }: DebtBoardProps) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="display text-4xl text-tomato">The Cases</h2>
-          <p className="text-sm">Who owes who. Tap a case to see how to work it off.</p>
+          <p className="text-sm">Who owes who. Tap &ldquo;Work it off&rdquo; to pick a forfeit.</p>
         </div>
         {!filing && (
           <button type="button" className="cartoon-btn" onClick={() => setFiling(true)} disabled={members.length < 2}>
