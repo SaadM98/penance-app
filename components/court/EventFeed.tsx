@@ -53,6 +53,7 @@ export function EventFeed({ courtId, onEvent }: EventFeedProps) {
       <h2 id="docket-heading" className="display text-3xl">
         The Docket
       </h2>
+      <p className="text-sm">A live feed of everything happening in this court.</p>
       {error ? (
         <p role="alert" className="mt-3 rounded-xl border-4 border-ink bg-tomato/15 px-4 py-3">
           {error}

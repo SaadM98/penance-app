@@ -1,6 +1,7 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId } from "react";
+import { randomItem, randomNickname } from "@/lib/nicknames";
 import { COURT_EMOJIS } from "./emojis";
 
 interface ProfileFieldsProps {
@@ -16,12 +17,32 @@ export const inputClass =
 /** Nickname input + emoji sticker picker, shared by every court entry form. */
 export function ProfileFields({ nickname, emoji, onNickname, onEmoji }: ProfileFieldsProps) {
   const nickId = useId();
+
+  // One-tap join: start with a silly default so the form is already valid. Runs once, on mount.
+  useEffect(() => {
+    if (!nickname) {
+      onNickname(randomNickname());
+      onEmoji(randomItem(COURT_EMOJIS));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function shuffle() {
+    onNickname(randomNickname());
+    onEmoji(randomItem(COURT_EMOJIS));
+  }
+
   return (
     <>
       <div>
-        <label htmlFor={nickId} className="mb-1 block text-sm uppercase tracking-widest">
-          Your courtroom nickname
-        </label>
+        <div className="mb-1 flex items-center justify-between">
+          <label htmlFor={nickId} className="text-sm uppercase tracking-widest">
+            Your courtroom nickname
+          </label>
+          <button type="button" onClick={shuffle} className="rounded-full border-4 border-ink bg-white px-3 py-0.5 text-sm font-bold">
+            🎲 Shuffle
+          </button>
+        </div>
         <input
           id={nickId}
           value={nickname}

@@ -111,12 +111,26 @@ export function CourtView({ code }: { code: string }) {
         </Link>
       ) : null}
 
-      <div className="grid gap-6 md:grid-cols-[1fr_auto]">
-        <MemberList members={members} meId={me.id} />
-        <ShareCard code={court.code} />
-      </div>
-
-      <DebtBoard court={court} members={members} me={me} />
+      {members.length < 2 ? (
+        <>
+          <p className="rounded-xl border-4 border-ink bg-white px-4 py-3 text-lg">
+            <strong>Step 1:</strong> invite a friend with the code or QR. A court needs at least two people to owe each other!
+          </p>
+          <div className="grid gap-6 md:grid-cols-[1fr_auto]">
+            <MemberList members={members} meId={me.id} />
+            <ShareCard code={court.code} />
+          </div>
+          <DebtBoard court={court} members={members} me={me} />
+        </>
+      ) : (
+        <>
+          <DebtBoard court={court} members={members} me={me} />
+          <div className="grid gap-6 md:grid-cols-[1fr_auto]">
+            <MemberList members={members} meId={me.id} />
+            <ShareCard code={court.code} />
+          </div>
+        </>
+      )}
 
       <EventFeed courtId={court.id} onEvent={refreshMembers} />
     </div>
