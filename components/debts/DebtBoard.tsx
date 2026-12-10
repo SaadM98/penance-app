@@ -95,10 +95,10 @@ export function DebtBoard({ court, members, me }: DebtBoardProps) {
       {loading ? (
         <p>Dusting off the docket...</p>
       ) : debts.length === 0 ? (
-        <p className="cartoon-card bg-white p-5 text-center">No debts on the docket. A suspiciously peaceful court!</p>
+        filing ? null : <p className="cartoon-card bg-white p-5 text-center">No debts on the docket. A suspiciously peaceful court!</p>
       ) : (
         <>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className={`grid gap-6 ${open.length > 2 ? "md:grid-cols-2" : ""}`}>
             {open.map((d) => (
               <DebtCard key={d.id} debt={d} members={members} me={me} courtId={court.id} onChanged={refresh} />
             ))}

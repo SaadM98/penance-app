@@ -8,7 +8,7 @@ import type { Court, Member } from "@/lib/types";
 import { errorMessage } from "./emojis";
 import { EventFeed } from "./EventFeed";
 import { JoinForm } from "./JoinForm";
-import { MemberList } from "./MemberList";
+import { MemberList, PlayersBar } from "./MemberList";
 import { ShareCard } from "./ShareCard";
 
 type State =
@@ -123,11 +123,8 @@ export function CourtView({ code }: { code: string }) {
         </>
       ) : (
         <>
+          <PlayersBar members={members} meId={me.id} code={court.code} />
           <DebtBoard court={court} members={members} me={me} />
-          <div className="grid gap-6 md:grid-cols-[1fr_auto]">
-            <MemberList members={members} meId={me.id} />
-            <ShareCard code={court.code} />
-          </div>
         </>
       )}
 

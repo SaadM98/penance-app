@@ -78,6 +78,14 @@ export function DebtCard({ debt, members, me, courtId, onChanged }: DebtCardProp
         </p>
       </div>
 
+      {!paid && (me.id === debt.debtor_id || me.id === debt.creditor_id) && (
+        <p className="mt-2 rounded-xl border-2 border-dashed border-ink bg-mustard/30 px-3 py-1 text-sm font-bold">
+          {me.id === debt.debtor_id
+            ? "👉 Your move: work it off, or plead your case!"
+            : `⏳ Waiting on ${memberLabel(debtor)}. You'll approve their proof.`}
+        </p>
+      )}
+
       <div className="mt-3 flex flex-wrap gap-2">
         <button
           type="button"
